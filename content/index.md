@@ -62,7 +62,7 @@ status: published
 
 <div class="portal-card">
 
-**[[技术总结/素食科技/README|素食科技]]**
+**[[技术总结/04-素食科技/README|素食科技]]**
 
 热菜 · 凉菜 · 主食 · 健康饮食
 
@@ -148,7 +148,7 @@ status: published
 
 <div class="feature-card">
 
-**[[技术总结/素食科技/README|素食科技]]**
+**[[技术总结/04-素食科技/README|素食科技]]**
 
 把做菜当成可复现的技术：配方定量、步骤拆解
 

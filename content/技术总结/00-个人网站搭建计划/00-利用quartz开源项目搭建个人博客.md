@@ -1,5 +1,4 @@
 ---
-title: 利用quartz开源项目搭建个人博客
 description: 个人站点 longbatian.site 的当前架构与维护总览——Quartz 渲染、坚果云同步、服务器钩子构建、GitHub Pages 发布、Cloudflare R2 图床。
 date: 2026-06-13
 updated: 2026-11-23

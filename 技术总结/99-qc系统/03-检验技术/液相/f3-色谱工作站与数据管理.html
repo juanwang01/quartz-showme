@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>色谱工作站与数据管理 | 佛法·感悟·技术·计划</title><meta charset="utf-8"/><link rel="preload" href="../../../../index-b584258e.css" as="style"/><link rel="preload" href="../../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="龙霸天的数字迷宫"/><meta property="og:title" content="色谱工作站与数据管理 | 佛法·感悟·技术·计划"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="色谱工作站与数据管理 | 佛法·感悟·技术·计划"/><meta name="twitter:description" content="色谱工作站与数据管理 先定位：两家的工作站干的是同一件事——采集、控制、处理、报告、数据管理。差别不在功能，在部署形态：单机文件式、单机数据库式、客户-服务器式。选错形态，后面所有数据完整性的功夫都白费。 一、两家的谱系，按”数据放在哪”排 代际安捷伦岛津数据存在哪早期/传统ChemStation（A/B 版）、EZChromLCsolution / GCsolution本地文件夹，一个样品一个 .D 目录过渡期（保留旧工作流 + 新架构）OpenLab CDS ChemStation Edition—Workstation 本地，或分布式走服务器当前统一平台OpenLab CDS 2.x（C..."/><meta property="og:description" content="色谱工作站与数据管理 先定位：两家的工作站干的是同一件事——采集、控制、处理、报告、数据管理。差别不在功能，在部署形态：单机文件式、单机数据库式、客户-服务器式。选错形态，后面所有数据完整性的功夫都白费。 一、两家的谱系，按”数据放在哪”排 代际安捷伦岛津数据存在哪早期/传统ChemStation（A/B 版）、EZChromLCsolution / GCsolution本地文件夹，一个样品一个 .D 目录过渡期（保留旧工作流 + 新架构）OpenLab CDS ChemStation Edition—Workstation 本地，或分布式走服务器当前统一平台OpenLab CDS 2.x（C..."/><meta property="og:image:alt" content="色谱工作站与数据管理 先定位：两家的工作站干的是同一件事——采集、控制、处理、报告、数据管理。差别不在功能，在部署形态：单机文件式、单机数据库式、客户-服务器式。选错形态，后面所有数据完整性的功夫都白费。 一、两家的谱系，按”数据放在哪”排 代际安捷伦岛津数据存在哪早期/传统ChemStation（A/B 版）、EZChromLCsolution / GCsolution本地文件夹，一个样品一个 .D 目录过渡期（保留旧工作流 + 新架构）OpenLab CDS ChemStation Edition—Workstation 本地，或分布式走服务器当前统一平台OpenLab CDS 2.x（C..."/><meta property="og:image" content="https://longbatian.site/static/dragon-mark.png"/><meta property="og:image:url" content="https://longbatian.site/static/dragon-mark.png"/><meta name="twitter:image" content="https://longbatian.site/static/dragon-mark.png"/><meta property="og:image:type" content="image/png"/><meta property="twitter:domain" content="longbatian.site"/><meta property="og:url" content="https://longbatian.site/技术总结/99-qc系统/03-检验技术/液相/f3-色谱工作站与数据管理"/><meta property="twitter:url" content="https://longbatian.site/技术总结/99-qc系统/03-检验技术/液相/f3-色谱工作站与数据管理"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="色谱工作站与数据管理 先定位：两家的工作站干的是同一件事——采集、控制、处理、报告、数据管理。差别不在功能，在部署形态：单机文件式、单机数据库式、客户-服务器式。选错形态，后面所有数据完整性的功夫都白费。 一、两家的谱系，按”数据放在哪”排 代际安捷伦岛津数据存在哪早期/传统ChemStation（A/B 版）、EZChromLCsolution / GCsolution本地文件夹，一个样品一个 .D 目录过渡期（保留旧工作流 + 新架构）OpenLab CDS ChemStation Edition—Workstation 本地，或分布式走服务器当前统一平台OpenLab CDS 2.x（C..."/><meta name="generator" content="Quartz"/><link href="../../../../index-b584258e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-50333e1d.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-24ddf791.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-03d1d388.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-1c42656b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="/static/vendor/katex/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../../static/", location.href).href</script></head><body data-slug="技术总结/99-qc系统/03-检验技术/液相/f3-色谱工作站与数据管理" data-basepath><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:300px;height:300px;overflow:hidden;"><img src="https://longbatian.site/static/dragon-mark.png" width="300" height="300" alt/></div><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../../..">龙霸天的数字迷宫</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-198" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-198" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul nav-files-container overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template id="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/">技术总结</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/99-qc系统/">99-QC系统</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/99-qc系统/03-检验技术/">03-检验技术</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/">液相</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>色谱工作站与数据管理</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">色谱工作站与数据管理</h1><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time><span>11分钟阅读</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><h1 id="色谱工作站与数据管理">色谱工作站与数据管理<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#色谱工作站与数据管理" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p><strong>先定位</strong>：两家的工作站干的是同一件事——采集、控制、处理、报告、数据管理。差别不在功能，在<strong>部署形态</strong>：单机文件式、单机数据库式、客户-服务器式。选错形态，后面所有数据完整性的功夫都白费。</p>
+<h2 id="一两家的谱系按数据放在哪排">一、两家的谱系，按”数据放在哪”排<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#一两家的谱系按数据放在哪排" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>代际</th><th>安捷伦</th><th>岛津</th><th>数据存在哪</th></tr></thead><tbody><tr><td>早期/传统</td><td>ChemStation（A/B 版）、EZChrom</td><td>LCsolution / GCsolution</td><td>本地文件夹，一个样品一个 <code>.D</code> 目录</td></tr><tr><td>过渡期（保留旧工作流 + 新架构）</td><td>OpenLab CDS <strong>ChemStation Edition</strong></td><td>—</td><td>Workstation 本地，或分布式走服务器</td></tr><tr><td>当前统一平台</td><td>OpenLab CDS 2.x（ChemStation Edition / EZChrom Edition 两种界面风格）</td><td>LabSolutions</td><td>Workstation 本地 / Client-Server 服务器数据库</td></tr><tr><td>入门/随机配套</td><td>—</td><td>LabSolutions Essentia（LC-16 配套）、LabSolutions Lite</td><td>本地文件</td></tr></tbody></table></div>
+<h2 id="二安捷伦openlab-cds-的三层">二、安捷伦：OpenLab CDS 的三层<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#二安捷伦openlab-cds-的三层" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>OpenLab CDS 的 Client/Server 安装里，软件被拆成三块，各装在不同机器上：</p>
+<ul>
+<li><strong>AIC（Agilent Instrument Controller，安捷伦仪器控制器）</strong>：装采集端的 Windows 服务器，负责仪器控制、数据采集、数据处理与报告。一台 AIC 可挂多台仪器；ChemStation Edition 分布式系统的管理员指南写的是<strong>每台 AIC 最多 10 台仪器</strong>，而 OpenLab CDS 2.x 的硬件要求文档是按<strong>最多 6 台仪器</strong>给出的内存配置——两个数字来自不同版本的口径，实际以你手上的许可证和版本为准。客户端与 AIC 之间通过<strong>远程桌面服务</strong>连接；断开客户端只是断了远程桌面，AIC 上的采集继续跑。</li>
+<li><strong>OpenLab Server</strong>：提供 Shared Services（共享服务），管安全策略与集中配置，从 Control Panel 访问；同时提供 Content Management（内容管理），内含数据库，用于管理分析数据。Client/Server 系统必用，Workstation 可选。</li>
+<li><strong>OpenLab ECM XT / ECM</strong>：企业内容管理后端，把数据存到集中式内容库。需要 ECM 做存储后端时，要单独配一台 Shared Services 服务器。</li>
+</ul>
+<p>常见拓扑两种：<strong>All-in-one</strong>（所有客户端与 AIC 连到一台服务器，服务器同时承担 Web/仓库、数据库索引与文件存储）；<strong>2-Server</strong>（数据库一台、文件存储与索引一台）。规模越大越往 2-Server 或企业拓扑走。</p>
+<p>有一条硬规则：<strong>客户端和 AIC 上装的 CDS 版本不得高于服务器版本</strong>。升级顺序永远是服务器先、客户端后，反了就连不上。</p>
+<p>Workstation 形态就是把这套压到一台 PC 上：采集、处理、报告、本地内容管理都在这台机器，适合单机单仪器，不适合多人共用与集中审计。</p>
+<h2 id="三岛津labsolutions-的三档">三、岛津：LabSolutions 的三档<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#三岛津labsolutions-的三档" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>版本</th><th>部署</th><th>规模上限</th><th>数据管理</th></tr></thead><tbody><tr><td>LabSolutions Lite / Essentia</td><td>单机</td><td>入门，随 LC-16 常见</td><td>本地文件</td></tr><tr><td>LabSolutions <strong>DB</strong></td><td>单机（不需要网络）</td><td><strong>最多 4 台 LC 或 GC 同时</strong>；LCMS 1 套；GCMS 2 套</td><td>数据库，数据存进库里而非文件夹</td></tr><tr><td>LabSolutions <strong>CS</strong></td><td>网络（客户-服务器）</td><td>多仪器多用户</td><td>服务器数据库集中管理</td></tr></tbody></table></div>
+<p>三档的分工，岛津自己的说法很明确：<strong>仪器和用户都少、又想把系统”隔离”起来加强数据完整性，就用 DB 单机</strong>；<strong>仪器多、用户多、要在多个场所管数据，就用 CS 网络</strong>。</p>
+<p>CS 版有几个架构特性值得记：</p>
+<ul>
+<li><strong>用户信息在服务器统一管理</strong>，不必逐台 PC 建账号；</li>
+<li><strong>项目管理</strong>：以”项目”为单位做设备管理、用户管理、安全方针与数据处理设置——这跟安捷伦的 Project 是同一个思路，但岛津把它做成了隔离边界；</li>
+<li><strong>服务器故障时采集控制器 PC 仍可继续分析</strong>，服务器恢复后数据自动回存到服务器。这是 CS 相对纯瘦客户端方案的实际优势；</li>
+<li>支持 Windows Terminal Service，客户端可以是瘦终端。</li>
+</ul>
+<p>DB 与 CS 共享两条数据完整性机制：<strong>数据由数据库管理，不会出现文件式管理下的覆盖、删除等误操作</strong>；<strong>对已采集数据做再解析（postrun）时，系统自动分配修订号</strong>，防止误覆盖原始数据；被锁定的文件只有具备相应权限的用户才能解锁。LabSolutions 还能把 LC、GC、LC/MS、UV、FTIR 统在一个平台下。</p>
+<h2 id="四两家摆在一起看">四、两家摆在一起看<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#四两家摆在一起看" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>维度</th><th>安捷伦 OpenLab CDS</th><th>岛津 LabSolutions</th></tr></thead><tbody><tr><td>采集端</td><td>AIC（独立 Windows 服务器，一台挂多台仪器）</td><td>采集控制器 PC（DB 版即本机；CS 版由采集 PC 连服务器）</td></tr><tr><td>中间层</td><td>无独立”系统控制器”；模块走 CAN，检测器接 LAN</td><td>有 CBM-20A/20Alite 做装置与 PC 的网关</td></tr><tr><td>存储</td><td>本地或 OpenLab Server / ECM XT 内容库（含数据库）</td><td>本地文件（Lite）或数据库（DB / CS 服务器）</td></tr><tr><td>权限与安全策略</td><td>Shared Services 统一管安全策略与集中配置</td><td>服务器统一管用户；项目级安全方针</td></tr><tr><td>远程访问</td><td>客户端经远程桌面连 AIC</td><td>CS 版客户端可看数据、下指令、监控；支持终端服务</td></tr><tr><td>服务器故障</td><td>依赖 AIC 继续采集（客户端断开不影响）</td><td>采集控制器 PC 继续分析，恢复后自动回存</td></tr><tr><td>原始数据保护</td><td>内容库 + 审计追踪</td><td>数据库 + postrun 自动修订号 + 文件锁定</td></tr><tr><td>版本约束</td><td>客户端/AIC 不得高于服务器版本</td><td>工作站与固件有最低版本对照表（如 CBM-20A 需 3.50 以上）</td></tr></tbody></table></div>
+<h2 id="五数据完整性到底落在哪几个动作上">五、数据完整性到底落在哪几个动作上<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#五数据完整性到底落在哪几个动作上" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>两家产品线不同，但可审计的落点是同一批：</p>
+<ol>
+<li><strong>账号</strong>：谁能登录、谁能改方法、谁能解锁文件——这条决定”审计追踪是否有效”，因为审计追踪只记录”谁做了什么”，账号共用等于没记。</li>
+<li><strong>审计追踪</strong>：方法改动、积分参数改动、结果修改、手动积分、报告重打，都要有痕迹。</li>
+<li><strong>修订号 / 版本</strong>：再解析自动生成新版本，原始数据不动。岛津的 postrun 修订号、安捷伦的内容库版本是同一个目的。</li>
+<li><strong>锁定</strong>：数据一旦锁定，非授权不得改。</li>
+<li><strong>备份</strong>：数据库型系统要备数据库本体，不是拷文件夹。岛津 CS 提到可备份到 DVD 等介质、备份数据可直接在数据管理器中浏览；安捷伦侧则是内容库备份。</li>
+</ol>
+<h2 id="六对-qc-的实际意义">六、对 QC 的实际意义<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#六对-qc-的实际意义" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>还在用文件式工作站（ChemStation 传统版 / LabSolutions Lite）做受检数据，风险不在软件而在管理</strong>：一个文件夹可以被改名、覆盖、拷走，审计追踪也不完整。要么上 DB/CS，要么靠文件服务器权限 + 手工台账硬补。</li>
+<li><strong>单机 DB 版对小型 QC 是很划算的选择</strong>：一台电脑、最多 4 台 LC，数据进库、有审计追踪、不需要网络和服务器维护。岛津明确把 DB 定位为”隔离式数据完整性”方案。</li>
+<li><strong>多仪器多人的 QC 必须走 CS / Client-Server</strong>：不是为了性能，是为了”账号统一、数据集中、备份可做”。</li>
+<li><strong>换版本前先查兼容矩阵</strong>：安捷伦是”服务器版本 ≥ 客户端/AIC”，岛津是”工作站版本 ≥ 模块固件最低版本”（例如 CBM-20A 需 3.50 以上）。方向搞反，轻则连不上，重则方法文件打不开。</li>
+<li><strong>数据导出留一条后路</strong>：岛津 LabSolutions 可把数据导出为 AIA（<code>.cdf</code>）或 ASCII 文本，用于跨软件比对、指纹谱图处理。做品种间比对、跨年度趋势时这条很有用。</li>
+</ul>
+<h2 id="待核对">待核对<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#待核对" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>本实验室两台机器各自装的是哪一档：安捷伦是 ChemStation 传统版、OpenLab ChemStation Edition、还是 OpenLab CDS 2.x；岛津是 Lite、DB、还是 CS。这决定你能不能声称”数据受控”。</li>
+<li>账号是否一人一号、是否有共用账号（这是审计追踪失效的最常见原因）。</li>
+<li>备份策略：数据库本体是否在备，还是只拷了数据文件夹。</li>
+<li>版本矩阵：本机工作站版本与仪器固件版本是否在厂家兼容表内。</li>
+<li>报告模板与序列模板是否固化在系统里（而不是每次手工改），这直接影响批次间一致性。</li>
+</ul></div></article><hr/><div class="page-footer"><div id="stacked-pages-container" data-max-tabs="8" data-mobile-breakpoint="800" data-show-spines="true" data-animate="true" data-quartz-plugin="stacked-pages" data-quartz-component="StackedPages"></div></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-137" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#色谱工作站与数据管理" data-for="色谱工作站与数据管理">色谱工作站与数据管理</a></li><li class="depth-1"><a href="#一两家的谱系按数据放在哪排" data-for="一两家的谱系按数据放在哪排">一、两家的谱系，按”数据放在哪”排</a></li><li class="depth-1"><a href="#二安捷伦openlab-cds-的三层" data-for="二安捷伦openlab-cds-的三层">二、安捷伦：OpenLab CDS 的三层</a></li><li class="depth-1"><a href="#三岛津labsolutions-的三档" data-for="三岛津labsolutions-的三档">三、岛津：LabSolutions 的三档</a></li><li class="depth-1"><a href="#四两家摆在一起看" data-for="四两家摆在一起看">四、两家摆在一起看</a></li><li class="depth-1"><a href="#五数据完整性到底落在哪几个动作上" data-for="五数据完整性到底落在哪几个动作上">五、数据完整性到底落在哪几个动作上</a></li><li class="depth-1"><a href="#六对-qc-的实际意义" data-for="六对-qc-的实际意义">六、对 QC 的实际意义</a></li><li class="depth-1"><a href="#待核对" data-for="待核对">待核对</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>反向链接</h3><ul id="list-0" class="overflow"><li><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/液相维护与故障排查手册" class="internal">液相维护与故障排查手册</a></li><li class="overflow-end"></li></ul></div><div class="recent-notes" data-quartz-plugin="recent-notes" data-quartz-component="RecentNotes"><h3>最近的笔记</h3><ul class="recent-ul"><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../01-义理/实修/16-气场连天土地" class="internal">16-气场连天土地</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../01-义理/实修/17-精满不思淫" class="internal">17-精满不思淫</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../技术总结/04-素食科技/a一克油一克脂肪" class="internal">A一克油一克脂肪</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../技术总结/04-素食科技/a香蕉补钾促排钠" class="internal">A香蕉补钾促排钠</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../技术总结/04-素食科技/c糖醋红油菜" class="internal">C糖醋红油菜</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.2.2</a> © 2026</p><ul><li><a href="/">首页</a></li><li><a href="/技术总结/个人网站搭建计划/Quartz网站优化路线图">路线图</a></li><li><a href="/技术总结/个人网站搭建计划/电脑端更新维护说明">维护说明</a></li></ul></footer></div></div></body><script src="../../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="/static/vendor/katex/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../../postscript-6d5789fc.js" type="module" data-persist="true"></script></html>

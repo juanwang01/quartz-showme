@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>液相维护与故障排查手册 | 佛法·感悟·技术·计划</title><meta charset="utf-8"/><link rel="preload" href="../../../../index-b584258e.css" as="style"/><link rel="preload" href="../../../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="龙霸天的数字迷宫"/><meta property="og:title" content="液相维护与故障排查手册 | 佛法·感悟·技术·计划"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="液相维护与故障排查手册 | 佛法·感悟·技术·计划"/><meta name="twitter:description" content="液相色谱仪的日常维护清单与故障排查总纲——从症状定位、分段测压找堵点，到柱压、漏液、基线、软件的判定与处置。"/><meta property="og:description" content="液相色谱仪的日常维护清单与故障排查总纲——从症状定位、分段测压找堵点，到柱压、漏液、基线、软件的判定与处置。"/><meta property="og:image:alt" content="液相色谱仪的日常维护清单与故障排查总纲——从症状定位、分段测压找堵点，到柱压、漏液、基线、软件的判定与处置。"/><meta property="og:image" content="https://longbatian.site/static/dragon-mark.png"/><meta property="og:image:url" content="https://longbatian.site/static/dragon-mark.png"/><meta name="twitter:image" content="https://longbatian.site/static/dragon-mark.png"/><meta property="og:image:type" content="image/png"/><meta property="twitter:domain" content="longbatian.site"/><meta property="og:url" content="https://longbatian.site/技术总结/99-qc系统/03-检验技术/液相/液相维护与故障排查手册"/><meta property="twitter:url" content="https://longbatian.site/技术总结/99-qc系统/03-检验技术/液相/液相维护与故障排查手册"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="液相色谱仪的日常维护清单与故障排查总纲——从症状定位、分段测压找堵点，到柱压、漏液、基线、软件的判定与处置。"/><meta name="generator" content="Quartz"/><link href="../../../../index-b584258e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-50333e1d.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-24ddf791.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-03d1d388.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-1c42656b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="/static/vendor/katex/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../../../static/", location.href).href</script></head><body data-slug="技术总结/99-qc系统/03-检验技术/液相/液相维护与故障排查手册" data-basepath><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:300px;height:300px;overflow:hidden;"><img src="https://longbatian.site/static/dragon-mark.png" width="300" height="300" alt/></div><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../../../..">龙霸天的数字迷宫</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-201" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-201" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul nav-files-container overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template id="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/">技术总结</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/99-qc系统/">99-QC系统</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/99-qc系统/03-检验技术/">03-检验技术</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/">液相</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>液相维护与故障排查手册</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">液相维护与故障排查手册</h1><details class="note-properties metadata-container" open data-collapsed="false" data-quartz-plugin="note-properties" data-quartz-component="NotePropertiesComponent"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">3</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">description</td><td class="note-properties-value metadata-property-value"><span class="note-properties-text">液相色谱仪的日常维护清单与故障排查总纲——从症状定位、分段测压找堵点，到柱压、漏液、基线、软件的判定与处置。</span></td></tr><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../../../tags/技术总结" class="internal internal-link tag-link">技术总结</a><span class="note-properties-separator">, </span><a href="../../../../tags/qc系统" class="internal internal-link tag-link">qc系统</a><span class="note-properties-separator">, </span><a href="../../../../tags/液相" class="internal internal-link tag-link">液相</a><span class="note-properties-separator">, </span><a href="../../../../tags/仪器维护" class="internal internal-link tag-link">仪器维护</a><span class="note-properties-separator">, </span><a href="../../../../tags/故障排查" class="internal internal-link tag-link">故障排查</a></span></td></tr><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">aliases</td><td class="note-properties-value metadata-property-value"><span class="note-properties-list"><span class="note-properties-text">液相故障排查</span><span class="note-properties-separator">, </span><span class="note-properties-text">液相维护手册</span></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-06T16:00:00.000Z">2026年12月07日</time><span>22分钟阅读</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><h1 id="液相色谱仪维护与故障排查手册">液相色谱仪维护与故障排查手册<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#液相色谱仪维护与故障排查手册" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<div class="callout info" data-callout="info"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">编排逻辑</div></div><div class="callout-content">
+<p>先<strong>预防</strong>（可避免约 80% 故障）→ 再<strong>定位</strong>（从症状出发、分段测压）→ 最后<strong>换件</strong>（按从轻到重）。</p>
+<p>所有判定数值都标明性质：厂家校准流程里的值作参照，经验值只作参考。不同机型、流速、管径必须按同条件换算，不能当绝对值套用。</p>
+</div></div>
+<h2 id="流路总顺序">流路总顺序<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#流路总顺序" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>所有排查都基于这张图：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>溶剂瓶</span></span>
+<span data-line><span>  → 吸滤头（沉子）</span></span>
+<span data-line><span>  → 在线脱气机</span></span>
+<span data-line><span>  → 泵头 / 单向阀</span></span>
+<span data-line><span>  → purge 阀</span></span>
+<span data-line><span>  → 泵后管路</span></span>
+<span data-line><span>  → 自动进样器（port 1 进，port 6 出）</span></span>
+<span data-line><span>  → 柱前毛细管 / 柱温箱 / 柱前过滤器 / 保护柱</span></span>
+<span data-line><span>  → 【柱入口｜色谱柱｜柱出口】</span></span>
+<span data-line><span>  → 柱后毛细管</span></span>
+<span data-line><span>  → 检测器流通池</span></span>
+<span data-line><span>  → 背压管 / 废液管</span></span></code></pre></figure>
+<div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">关键事实</div></div><div class="callout-content">
+<p>仪器压力传感器大多在泵附近，显示的是它下游整条流路的总背压。<br/>
+所以「压力高」永远只在「传感器下游」找，唯一有效的办法就是<strong>从下游往上游逐段断开</strong>，看压力在哪一段被释放。</p>
+</div></div>
+<h2 id="零症状--先看哪一节">零、症状 → 先看哪一节<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#零症状--先看哪一节" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>症状</th><th>最可能的方向</th><th>跳到</th></tr></thead><tbody><tr><td>压力高、没有流速或流速明显偏低</td><td>堵在柱前（吸滤头、purge frit、针座、毛细管）</td><td>三、四</td></tr><tr><td>压力高、但流速正常</td><td>色谱柱 / 保护柱堵、流动相黏度、柱温偏低</td><td>四</td></tr><tr><td>压力忽高忽低（抖动）</td><td>气泡、单向阀、脱气不充分</td><td>二、四</td></tr><tr><td>基线漂移 / 噪声大</td><td>流动相污染、灯老化、流通池污染、温度未稳</td><td>二、七</td></tr><tr><td>峰面积忽大忽小、RSD 超标</td><td>进样器、气泡、柱温不稳、样品降解</td><td>三、七</td></tr><tr><td>峰变宽、变矮、拖尾</td><td>柱污染或柱床破坏</td><td>五</td></tr><tr><td>机器下方有液体、漏液报警</td><td>接头、密封、purge 阀、流通池</td><td>六</td></tr><tr><td>软件连不上仪器</td><td>IP / 网络、CBM 设置、服务未启动</td><td>八</td></tr><tr><td>突然断电、序列中断、数据打不开</td><td>关机顺序、数据库 / 文件损坏、备份</td><td>八</td></tr></tbody></table></div>
+<h2 id="一维护清单按频次做别等坏了再修">一、维护清单：按频次做，别等坏了再修<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#一维护清单按频次做别等坏了再修" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>频次</th><th>动作</th><th>判据 / 备注</th></tr></thead><tbody><tr><td>每日开机</td><td>看漏液、看废液桶、purge 排气、看基线平衡 15–30 min</td><td>基线漂移大先别进样，查流动相与预热</td></tr><tr><td>每日开机</td><td>记录灯能量 / 使用时间（RFID 或软件界面可读）</td><td>能量断崖式下降是该换灯的信号</td></tr><tr><td>每日</td><td>流动相是否新鲜、瓶口是否长菌、沉子是否被盐糊住</td><td>水相最容易被忽视</td></tr><tr><td>每周</td><td>换水相流动相；清洗流动相瓶；检查柱前过滤器压差</td><td>水相不宜长期存放</td></tr><tr><td>每周</td><td>含盐方法结束先用高比例水冲、再进有机相</td><td>盐析是柱头堵塞的头号原因</td></tr><tr><td>每月</td><td>柱塞杆密封清洗液（seal wash）是否足量、是否变质</td><td>高浓度缓冲盐必须用主动密封清洗</td></tr><tr><td>每月</td><td>除尘（尤其风扇进风口）、检查散热</td><td>过热会让基线漂移、噪声上升</td></tr><tr><td>每季度</td><td>单向阀超声清洗、purge 阀 frit 检查</td><td>压力抖动常来自这里</td></tr><tr><td>每季度</td><td>柱效 / 系统适用性复核（理论板数、分离度、拖尾）</td><td>柱子在缓慢劣化时要提前备柱</td></tr><tr><td>每年</td><td>厂家 PM、波长校准、漏液率测试、期间核查</td><td>与 OQ/PQ 周期对齐</td></tr></tbody></table></div>
+<div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">一个原则</div></div><div class="callout-content">
+<p>易损件按周期换，不按坏了换。柱塞杆密封、转子密封、purge frit、灯，都属于「到期就换比坏了再换便宜」的东西。</p>
+</div></div>
+<h2 id="二流动相过滤脱气超声缓冲盐">二、流动相：过滤、脱气、超声、缓冲盐<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#二流动相过滤脱气超声缓冲盐" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="过滤">过滤<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#过滤" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>所有流动相上机前必须过滤。</p>
+<ul>
+<li>常规用 <strong>0.45 μm</strong>；小粒径柱（2–3 μm）或 UHPLC 用 <strong>0.22 μm</strong>。</li>
+<li>水相建议 <strong>0.22 μm</strong>，因为要挡的不只是颗粒还有微生物。</li>
+<li>水相用超纯水（18.2 MΩ·cm）。</li>
+</ul>
+<p>颗粒进泵会磨柱塞杆，进柱会堵筛板，两样都是钱。</p>
+<h3 id="脱气与超声">脱气与超声<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#脱气与超声" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>超声 15–20 分钟，然后<strong>静置回温</strong>再用。</li>
+<li>刚超声完的流动相温度偏高，直接上机会在管路里重新析出小气泡，表现为压力抖动或基线毛刺。</li>
+<li>有在线脱气机（Agilent DGU、岛津 DGU-20A 系列）就让它常开，低流速（&lt;0.5 mL/min）时尤其重要。</li>
+</ul>
+<h3 id="缓冲盐四条铁律">缓冲盐四条铁律<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#缓冲盐四条铁律" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>现配现用</strong>，不要配一大桶存着——缓冲盐溶液是微生物培养基。</li>
+<li>含盐流动相不要长时间放置（常见做法：水相室温 ≤24 h、冷藏 ≤3 天，属实验室经验值，非法规规定）。</li>
+<li><strong>小心盐析</strong>：磷酸盐在高比例有机相中容易析出结晶，卡在柱头或管路里，表现为压力突然升高。</li>
+<li><strong>用后先用水</strong>（高比例水相）把盐冲干净，再换高有机相保存。直接切高有机相，盐就地结晶。</li>
+</ol>
+<h3 id="瓶子与沉子">瓶子与沉子<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#瓶子与沉子" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>长期装乙腈或缓冲盐的瓶子会长菌，乙腈见光会聚合出黏稠物。</p>
+<ul>
+<li>定期用稀硝酸浸泡清洗瓶子。</li>
+<li>沉子取下来用稀硝酸或低浓度酸超声清洗后冲净。</li>
+<li>沉子被盐糊住时，表现和「管路堵」一模一样。</li>
+</ul>
+<h2 id="三管路堵塞从下游往上游逐段测压核心流程">三、管路堵塞：从下游往上游，逐段测压（核心流程）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#三管路堵塞从下游往上游逐段测压核心流程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="排查前必须固定的条件">排查前必须固定的条件<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#排查前必须固定的条件" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>排除非堵塞因素：核对流速、流动相（配错 / 盐析 / 黏度异常）、柱温、方法参数；确认不是传感器故障或漏液造成的读数异常。</li>
+<li>低流速起步排查（建议 0.2–0.5 mL/min，不要直接上分析流速）。</li>
+<li>同一流动相、同一柱温、同一流速下比较。</li>
+<li>记录三组数据：原始高压、正常空系统压力、每次断开后的压力。</li>
+<li>一次只断开一个接头；每次停泵再拆装；拆下的管口伸进干净烧杯接液。</li>
+</ul>
+<div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">判据</div></div><div class="callout-content">
+<p>判据是「压力是否出现明显、异常的下降」，不是「是否降到零」——正常毛细管本身也有几 bar 背压。</p>
+</div></div>
+<h3 id="分步流程">分步流程<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#分步流程" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="第-1-步断最下游废液端">第 1 步：断最下游（废液端）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-1-步断最下游废液端" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>断开检测器出口之后的废液管 / 背压管。</p>
+<ul>
+<li>压力明显下降 → 堵在废液管、背压管（弯折、堵塞）。</li>
+<li>压力基本不变 → 继续往前。</li>
+</ul>
+<h4 id="第-2-步断检测器入口">第 2 步：断检测器入口<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-2-步断检测器入口" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>断开柱后毛细管到检测器的接头。</p>
+<ul>
+<li>压力明显下降 → 堵在检测器流通池。流通池很脆弱，按厂家规范清洗，不要暴力反冲。</li>
+<li>压力基本不变 → 继续往前。</li>
+</ul>
+<h4 id="第-3-步断色谱柱出口柱子不动只拆后端">第 3 步：断色谱柱出口（柱子不动，只拆后端）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-3-步断色谱柱出口柱子不动只拆后端" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>压力明显下降 → 高压原来来自断开点之后，即柱后：柱后毛细管、柱温箱内管路、检测器、废液端。</li>
+<li>压力仍然很高 → 高压来自柱子或柱子上游，进入第 4 步。</li>
+</ul>
+<div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">注意</div></div><div class="callout-content">
+<p>断柱出口时柱子已经被旁路了，<strong>不能据此判断柱子堵</strong>。</p>
+</div></div>
+<h4 id="第-4-步断色谱柱入口">第 4 步：断色谱柱入口<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-4-步断色谱柱入口" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>压力明显下降 → 问题在分析柱、保护柱、柱前过滤器。
+<ul>
+<li>再单独拆掉保护柱 / 柱前过滤器复测：降压 = 保护柱 / 过滤器饱和，直接换；不降 = 分析柱本身（柱头筛板堵、盐结晶、强保留物、柱床问题），按第五节处理。</li>
+<li>有零死体积接头（ZDV）的机型，也可以用 ZDV 代替柱子复测：直通后压力正常 = 柱子贡献的高压；直通后还高 = 继续往上游查。</li>
+</ul>
+</li>
+<li>压力仍然很高 → 问题在柱前系统（进样器、泵、purge 阀），进入第 5 步。</li>
+</ul>
+<h4 id="第-5-步进样器">第 5 步：进样器<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-5-步进样器" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>关闭 purge，软件把进样阀切到 bypass。</p>
+<ul>
+<li>压力降到该测试条件下的预期值 → 堵在进样器 mainpass 路径：最常见是针座（needle seat），也可能是针、定量环、转子密封。
+<ul>
+<li>分步定位：mainpass 下再分别断开针座毛细管、定量环、port 6 出口管路，区分针 / 针座、定量环还是转子密封。</li>
+</ul>
+</li>
+<li>压力仍维持异常高位 → 不是进样器，进入第 6 步。</li>
+</ul>
+<div class="callout note" data-callout="note"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">别信网上的数字</div></div><div class="callout-content">
+<p>网上流传的「200 bar = 进样器堵 / 350 bar = 不是进样器」是特定限流毛细管 + 特定机型流速下的参照值，不是通用判据。正确表达只有上面这两条分支。</p>
+</div></div>
+<h4 id="第-6-步泵--进样器前段毛细管">第 6 步：泵 → 进样器前段毛细管<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-6-步泵--进样器前段毛细管" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>断开进样器 port 1 上游（泵 / purge 出口 → port 1）这根毛细管，管口悬空排液，purge 关闭，开泵。</p>
+<ul>
+<li>管口压力正常（几 bar）→ 这根毛细管本身堵，低流速反冲，不通就换。</li>
+<li>管口仍然异常高压 → 问题在泵、purge 阀、混合器、阻尼器等，进入第 7 步。</li>
+</ul>
+<h4 id="第-7-步purge-阀">第 7 步：purge 阀<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-7-步purge-阀" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>按机型打开 purge（手动阀就开阀，无手动阀就软件执行）。</p>
+<ul>
+<li>压力明显释放 → 高压在 purge 阀之后的流路（前面已查过）。</li>
+<li>开 purge 后压力仍然很高 → 依次：换 purge 阀 PTFE frit → 复测；还高 → 拆下 purge 阀本体再开泵（压力不升 = purge 阀故障，换阀；压力仍高 = 堵在泵头或泵头到 purge 阀之间）。</li>
+</ul>
+<p>「1 mL/min 下 &lt; 2 bar」只适用于带手动 purge 阀的特定机型与测试条件，属参照值。</p>
+<h4 id="第-8-步泵本体及更上游">第 8 步：泵本体及更上游<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#第-8-步泵本体及更上游" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>吸滤头</strong>：长菌、盐析会堵，表现为吸液不畅，清洗或更换。</li>
+<li><strong>脱气机</strong>管路堵塞也可能贡献阻力。</li>
+<li><strong>泵头、单向阀、柱塞密封、混合器</strong>：压力抖动伴随高压时优先考虑。</li>
+<li>机械分段全排除后，才怀疑压力传感器 / 电子异常。</li>
+</ul>
+<h3 id="三种核心情况最简记忆">三种核心情况（最简记忆）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#三种核心情况最简记忆" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>现象</th><th>结论</th></tr></thead><tbody><tr><td>断开柱出口 → 压力明显下降</td><td>柱后堵：柱后毛细管、检测器流通池、废液 / 背压管</td></tr><tr><td>断柱出口不降，断柱入口 → 下降</td><td>柱子 / 保护柱 / 柱前过滤器堵</td></tr><tr><td>断柱出口、柱入口都不降</td><td>柱前系统堵：进样器、毛细管、purge 阀、泵头</td></tr></tbody></table></div>
+<h3 id="处理手段从轻到重">处理手段（从轻到重）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#处理手段从轻到重" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>可溶污染（盐类）纯水低流速冲洗</span></span>
+<span data-line><span>  → 规范反冲（低流速、反向）</span></span>
+<span data-line><span>  → 可拆件超声（单向阀、frit）</span></span>
+<span data-line><span>  → 换件（frit、毛细管、针座、密封）</span></span></code></pre></figure>
+<div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">不要硬来</div></div><div class="callout-content">
+<p>不要用高流速硬顶，也不要用强酸强碱泡不锈钢以外的部件——把堵点顶进柱子或顶坏密封，代价更大。</p>
+</div></div>
+<h2 id="四柱压过大先分系统堵还是柱堵">四、柱压过大：先分「系统堵」还是「柱堵」<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#四柱压过大先分系统堵还是柱堵" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>方向</th><th>具体原因</th><th>怎么确认</th></tr></thead><tbody><tr><td>柱子</td><td>柱头被颗粒或盐结晶堵、强保留物积在柱头、筛板堵</td><td>断柱后系统压力正常；换同型新柱压力恢复</td></tr><tr><td>柱子</td><td>柱床塌陷（不可逆）</td><td>峰变宽、变矮、拖尾，反冲无效</td></tr><tr><td>保护柱 / 柱前过滤器</td><td>一次性耗材饱和</td><td>拆掉后压力明显下降</td></tr><tr><td>系统</td><td>purge frit、针座、毛细管</td><td>第三节分段测压</td></tr><tr><td>流动相</td><td>黏度偏大、比例配错、低温</td><td>同方法换新配流动相复测</td></tr><tr><td>参数</td><td>流速设错、柱温设低、柱径换小</td><td>核对方法参数</td></tr></tbody></table></div>
+<p><strong>柱污染处理顺序：先反冲，再清洗，最后换柱。</strong></p>
+<h3 id="反冲规范">反冲规范<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#反冲规范" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>先断开柱子与检测器的连接（不要带着检测器反冲，脏东西会打进流通池）。</li>
+<li>柱子反接，用约为标准流速 2 倍的流速冲 5–10 个柱体积。</li>
+<li>用标准混标复测柱效。</li>
+<li>离子交换、手性等特殊柱型不能反冲，先查柱说明书。</li>
+</ol>
+<div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">压力上限心里要有数</div></div><div class="callout-content">
+<ul>
+<li>1260 II 等度 / 四元泵常见规格：600 bar（至 5 mL/min）、200 bar（至 10 mL/min）</li>
+<li>1260 III 柔性泵：可到 800 bar</li>
+</ul>
+<p>方法压力跑到上限 80% 以上时，任何一点污染都会立刻超压，等于没有余量。</p>
+</div></div>
+<h2 id="五色谱柱专项">五、色谱柱专项<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#五色谱柱专项" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>故障现象分流：</p>
+<ul>
+<li>单纯压力高、峰形正常 → 柱头堵塞、盐析污染（可救）。</li>
+<li>压力高 + 峰宽、峰矮、拖尾 → 柱床塌陷（不可逆，换柱）。</li>
+</ul>
+<div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">色谱柱是「耗材」不是「耐用品」</div></div><div class="callout-content">
+<p>每季度的柱效复核就是在给劣化留提前量，别等到不合格才备柱。</p>
+</div></div>
+<h2 id="六漏液六个位置一套判定">六、漏液：六个位置、一套判定<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#六漏液六个位置一套判定" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="位置清单按出现频率">位置清单（按出现频率）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#位置清单按出现频率" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li><strong>各接头</strong>（不锈钢 / PEEK）：ferrule 没拧紧、反复拆装后刃口失效。</li>
+<li><strong>柱塞杆密封</strong>（piston seal）：最常磨损的件，漏液会顺着泵头流到下方。</li>
+<li><strong>purge 阀及 frit 处</strong>。</li>
+<li><strong>进样阀转子密封</strong>（rotor seal）：进样次数到了就该换。</li>
+<li><strong>检测器流通池及窗片</strong>。</li>
+<li><strong>废液管、排液口</strong>（不是漏液，但会让漏液传感器误报）。</li>
+</ol>
+<h3 id="判定手段">判定手段<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#判定手段" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>先擦干所有可见液滴，跑一个方法或用 Leak Rate Test，看泄漏出现在哪个冲程：</p>
+<ul>
+<li><strong>primary leak</strong>（第一活塞冲程漏）→ 指向 1 号腔的活塞或密封。</li>
+<li><strong>secondary leak</strong>（第二活塞冲程漏）→ 先排除「系统没冲净、脱气效率低、purge 阀没关或故障、blank nut 没拧紧、出口阀漏」，最后才是 2 号腔活塞 / 密封。</li>
+</ul>
+<div class="callout warning" data-callout="warning"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">别忽视这一条</div></div><div class="callout-content">
+<p>漏液传感器触发后会输出关机信号并停泵（Agilent 的安全设计），所以「莫名其妙停泵」先看有没有漏液报警，而不是先怀疑软件。</p>
+</div></div>
+<div class="callout danger" data-callout="danger"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">安全</div></div><div class="callout-content">
+<p>甲醇、乙腈易燃有毒。漏液先断流、断电、通风、清理，再拆件；不要用纸巾一擦了事——擦完要看下一次是否还出现，才能定位。</p>
+</div></div>
+<h2 id="七基线噪声重复性">七、基线、噪声、重复性<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#七基线噪声重复性" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>现象</th><th>常见原因</th><th>处置</th></tr></thead><tbody><tr><td>基线漂移</td><td>流动相未平衡 / 污染、灯预热不足、柱温未稳、散热不良</td><td>冲柱平衡、换流动相、充分预热</td></tr><tr><td>基线噪声大</td><td>流通池污染、气泡残留、单向阀脏污、灯老化</td><td>冲池 / 清洗、排气、超声单向阀、换灯</td></tr><tr><td>峰面积 RSD 超标</td><td>系统气泡、进样针密封漏气、柱温波动、样品降解</td><td>purge 排气、换密封、恒温、现配样品</td></tr></tbody></table></div>
+<h2 id="八软件断电与数据">八、软件、断电与数据<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#八软件断电与数据" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="断电三条硬规矩">断电三条硬规矩<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#断电三条硬规矩" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ol>
+<li>配 <strong>UPS</strong>，至少覆盖泵、检测器、工作站主机与服务器。</li>
+<li><strong>关机顺序</strong>：先停序列 → 退出工作站 → 关仪器 → 最后关电脑；数据库型系统要先停服务再断电。</li>
+<li><strong>重启顺序</strong>：服务器 → 仪器（等自检完成）→ 客户端。顺序反了，客户端连不上服务器是常态。</li>
+</ol>
+<h3 id="通讯失败排查顺序">通讯失败排查顺序<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#通讯失败排查顺序" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>网线 / 交换机</span></span>
+<span data-line><span>  → 仪器 IP 与子网</span></span>
+<span data-line><span>  → 服务是否启动</span></span>
+<span data-line><span>  → 最后才重装软件</span></span></code></pre></figure>
+<ul>
+<li>Agilent：检测器是 LAN 首选接入点，多模块系统里 LAN 应接检测器。</li>
+<li>岛津：查 CBM 的 INTERFACE 是否设为 ETH、IP 是否与网段一致。</li>
+</ul>
+<p>先查 IP，别先重装——重装会把配置和方法一起弄乱。</p>
+<h3 id="采集中断处理顺序">采集中断处理顺序<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#采集中断处理顺序" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>记录中断点与已采数据</span></span>
+<span data-line><span>  → 判断该针能否重跑（进样已完成的不能重跑，需说明）</span></span>
+<span data-line><span>  → 补采剩余样品</span></span>
+<span data-line><span>  → 在记录里写清中断原因与处理</span></span></code></pre></figure>
+<div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">GMP 口径</div></div><div class="callout-content">
+<p>GMP 环境下，中断而未记录本身就是缺陷项。</p>
+</div></div>
+<h3 id="数据损坏三种常见情形">数据损坏三种常见情形<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#数据损坏三种常见情形" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>现象</th><th>原因</th><th>处置</th></tr></thead><tbody><tr><td>数据目录打不开、缺文件</td><td>非正常关机、磁盘满、采集时断电</td><td>从备份恢复；核对审计追踪里该针是否完整</td></tr><tr><td>数据库连不上、服务起不来</td><td>服务异常停止、数据库文件损坏</td><td>按厂家恢复流程还原数据库备份，不要自行修复文件</td></tr><tr><td>报告 / 结果与原始数据不符</td><td>手工改过积分或结果未留痕</td><td>查审计追踪与修订号；属于数据完整性问题，不是技术问题</td></tr></tbody></table></div>
+<div class="callout tip" data-callout="tip"><div class="callout-title"><div class="callout-icon"></div><div class="callout-title-inner">备份是最便宜的保险</div></div><div class="callout-content">
+<p>数据库型系统要备数据库本体（不是拷文件夹）；文件式系统至少每周整目录备份，异地 / 离线各留一份。<br/>
+岛津 LabSolutions 可导出 AIA（<code>.cdf</code>）或文本，作为跨系统比对兜底格式。</p>
+</div></div>
+<h2 id="九把排查变成习惯">九、把排查变成习惯<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#九把排查变成习惯" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>一次只改一个变量</strong>：同时换柱、换流动相、换方法，出了结果也不知道是谁的功劳。</li>
+<li><strong>留基线数据</strong>：新柱装上前记录空柱压力、柱效、峰形，以后所有「异常」都靠这个基线判断。</li>
+<li><strong>故障记录写成一句话</strong>：「日期 + 症状 + 判定依据 + 处理 + 结果」。三个月后你会需要它。</li>
+<li><strong>该停就停</strong>：压力持续上升、峰形持续恶化时，停下来查比硬跑完一批更省时间，也更符合数据完整性要求。</li>
+</ul>
+<h2 id="待核对按本机实际情况补全">待核对（按本机实际情况补全）<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#待核对按本机实际情况补全" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle task-list-item-checkbox"/> 本机泵型的压力上限与 purge 阀形式（手动 / 软件控制），决定第三节的具体参照数值</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle task-list-item-checkbox"/> 是否有在线脱气机、是否常开</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle task-list-item-checkbox"/> 柱前过滤器 / 保护柱的规格与更换周期</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle task-list-item-checkbox"/> 漏液率测试与 PM 的实际周期是否与厂家建议一致</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle task-list-item-checkbox"/> UPS 覆盖范围与断电后的标准处置流程是否已写成文件</li>
+<li class="task-list-item" data-task=" "><input type="checkbox" class="checkbox-toggle task-list-item-checkbox"/> 是否配备零死体积接头（ZDV）用于替代柱测试</li>
+</ul>
+<h2 id="相关文档">相关文档<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#相关文档" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/f1-agilent-1260-与-vwd-检测器" class="internal internal-link" data-slug="技术总结/99-qc系统/03-检验技术/液相/f1-agilent-1260-与-vwd-检测器">F1-Agilent 1260 与 VWD 检测器</a></li>
+<li><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/f2-岛津-lc-16-与-lc-20a" class="internal internal-link" data-slug="技术总结/99-qc系统/03-检验技术/液相/f2-岛津-lc-16-与-lc-20a">F2-岛津 LC-16 与 LC-20A</a></li>
+<li><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/f3-色谱工作站与数据管理" class="internal internal-link" data-slug="技术总结/99-qc系统/03-检验技术/液相/f3-色谱工作站与数据管理">F3-色谱工作站与数据管理</a></li>
+<li><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/液相零部件" class="internal internal-link" data-slug="技术总结/99-qc系统/03-检验技术/液相/液相零部件">液相零部件</a></li>
+<li><a href="../../../../技术总结/99-qc系统/03-检验技术/液相/氚灯维护" class="internal internal-link" data-slug="技术总结/99-qc系统/03-检验技术/液相/氚灯维护">氚灯维护</a></li>
+</ul>
+<hr/>
+<p><em>来源：飞书知识库（node_token <code>Z9Lfw0gEeiGcFskFmaacJoX66Jf</code>，revision 2，2026-11-30 导出）。部分内容由豆包 AI 生成。</em></p></div></article><hr/><div class="page-footer"><div id="stacked-pages-container" data-max-tabs="8" data-mobile-breakpoint="800" data-show-spines="true" data-animate="true" data-quartz-plugin="stacked-pages" data-quartz-component="StackedPages"></div></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-138" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#液相色谱仪维护与故障排查手册" data-for="液相色谱仪维护与故障排查手册">液相色谱仪维护与故障排查手册</a></li><li class="depth-1"><a href="#流路总顺序" data-for="流路总顺序">流路总顺序</a></li><li class="depth-1"><a href="#零症状--先看哪一节" data-for="零症状--先看哪一节">零、症状 → 先看哪一节</a></li><li class="depth-1"><a href="#一维护清单按频次做别等坏了再修" data-for="一维护清单按频次做别等坏了再修">一、维护清单：按频次做，别等坏了再修</a></li><li class="depth-1"><a href="#二流动相过滤脱气超声缓冲盐" data-for="二流动相过滤脱气超声缓冲盐">二、流动相：过滤、脱气、超声、缓冲盐</a></li><li class="depth-2"><a href="#过滤" data-for="过滤">过滤</a></li><li class="depth-2"><a href="#脱气与超声" data-for="脱气与超声">脱气与超声</a></li><li class="depth-2"><a href="#缓冲盐四条铁律" data-for="缓冲盐四条铁律">缓冲盐四条铁律</a></li><li class="depth-2"><a href="#瓶子与沉子" data-for="瓶子与沉子">瓶子与沉子</a></li><li class="depth-1"><a href="#三管路堵塞从下游往上游逐段测压核心流程" data-for="三管路堵塞从下游往上游逐段测压核心流程">三、管路堵塞：从下游往上游，逐段测压（核心流程）</a></li><li class="depth-2"><a href="#排查前必须固定的条件" data-for="排查前必须固定的条件">排查前必须固定的条件</a></li><li class="depth-2"><a href="#分步流程" data-for="分步流程">分步流程</a></li><li class="depth-2"><a href="#三种核心情况最简记忆" data-for="三种核心情况最简记忆">三种核心情况（最简记忆）</a></li><li class="depth-2"><a href="#处理手段从轻到重" data-for="处理手段从轻到重">处理手段（从轻到重）</a></li><li class="depth-1"><a href="#四柱压过大先分系统堵还是柱堵" data-for="四柱压过大先分系统堵还是柱堵">四、柱压过大：先分「系统堵」还是「柱堵」</a></li><li class="depth-2"><a href="#反冲规范" data-for="反冲规范">反冲规范</a></li><li class="depth-1"><a href="#五色谱柱专项" data-for="五色谱柱专项">五、色谱柱专项</a></li><li class="depth-1"><a href="#六漏液六个位置一套判定" data-for="六漏液六个位置一套判定">六、漏液：六个位置、一套判定</a></li><li class="depth-2"><a href="#位置清单按出现频率" data-for="位置清单按出现频率">位置清单（按出现频率）</a></li><li class="depth-2"><a href="#判定手段" data-for="判定手段">判定手段</a></li><li class="depth-1"><a href="#七基线噪声重复性" data-for="七基线噪声重复性">七、基线、噪声、重复性</a></li><li class="depth-1"><a href="#八软件断电与数据" data-for="八软件断电与数据">八、软件、断电与数据</a></li><li class="depth-2"><a href="#断电三条硬规矩" data-for="断电三条硬规矩">断电三条硬规矩</a></li><li class="depth-2"><a href="#通讯失败排查顺序" data-for="通讯失败排查顺序">通讯失败排查顺序</a></li><li class="depth-2"><a href="#采集中断处理顺序" data-for="采集中断处理顺序">采集中断处理顺序</a></li><li class="depth-2"><a href="#数据损坏三种常见情形" data-for="数据损坏三种常见情形">数据损坏三种常见情形</a></li><li class="depth-1"><a href="#九把排查变成习惯" data-for="九把排查变成习惯">九、把排查变成习惯</a></li><li class="depth-1"><a href="#待核对按本机实际情况补全" data-for="待核对按本机实际情况补全">待核对（按本机实际情况补全）</a></li><li class="depth-1"><a href="#相关文档" data-for="相关文档">相关文档</a></li><li class="overflow-end"></li></ul></div><div class="recent-notes" data-quartz-plugin="recent-notes" data-quartz-component="RecentNotes"><h3>最近的笔记</h3><ul class="recent-ul"><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../01-义理/实修/16-气场连天土地" class="internal">16-气场连天土地</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../01-义理/实修/17-精满不思淫" class="internal">17-精满不思淫</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../技术总结/04-素食科技/a一克油一克脂肪" class="internal">A一克油一克脂肪</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../技术总结/04-素食科技/a香蕉补钾促排钠" class="internal">A香蕉补钾促排钠</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../../../技术总结/04-素食科技/c糖醋红油菜" class="internal">C糖醋红油菜</a></h3></div><p class="meta"><time datetime="2026-12-12T09:10:01.000Z">2026年12月12日</time></p></div></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.2.2</a> © 2026</p><ul><li><a href="/">首页</a></li><li><a href="/技术总结/个人网站搭建计划/Quartz网站优化路线图">路线图</a></li><li><a href="/技术总结/个人网站搭建计划/电脑端更新维护说明">维护说明</a></li></ul></footer></div></div></body><script src="../../../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="/static/vendor/katex/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../../../postscript-6d5789fc.js" type="module" data-persist="true"></script></html>

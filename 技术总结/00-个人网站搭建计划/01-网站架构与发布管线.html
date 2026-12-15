@@ -8,10 +8,10 @@
 <h2 id="一句话目标">一句话目标<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#一句话目标" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <p>在手机上把 Markdown 放进坚果云，几分钟后网站自动更新。不需要登录服务器，不需要手动构建、推送、发布。</p>
 <h2 id="最终架构">最终架构<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#最终架构" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
-<img src="https://img.longbatian.site/jishu/00-arch-overview-2026-12.png" width="900" alt="知识库技术架构全景：入口层 / 坚果云唯一内容源 / 服务器定时构建 / GitHub Pages 发布 / R2 图床旁路"/>
 <blockquote>
-<p><strong>图 1 · 全链路全景（2026-12）</strong><br/>上半是入口层（人从哪儿动手），中间是「坚果云 → 服务器 → GitHub → 站点」主链路，右侧橙线是绕过发布管线的图片旁路。下文是同一张图的展开版，路径与命令照旧可直接复制。</p>
+<p><strong>图 1 · 全链路全景（2026-12）</strong><br/><img src="https://img.longbatian.site/jishu/00-arch-overview-2026-12.png" width="860" alt="00-arch-overview-2026-12"/></p>
 </blockquote>
+<p>图 1 上半是入口层（人从哪儿动手），中间是「坚果云 → 服务器 → GitHub → 站点」主链路，右侧橙线是绕过发布管线的图片旁路。下文是同一张图的展开版，路径与命令照旧可直接复制。</p>
 <h2 id="入口层人怎么进来">入口层：人怎么进来<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#入口层人怎么进来" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <p>图 1 上半部分画的就是人从哪儿动手：五条入口各管一件事，互不替代。落到哪、能做什么、不能做什么，看下面这张表。</p>
 

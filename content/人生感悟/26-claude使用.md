@@ -7,6 +7,7 @@ tags:
   - Claude
   - 工具使用
 aliases:
+  - claude使用
   - Claude使用
 status: active
 ---

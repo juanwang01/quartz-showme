@@ -1,5 +1,4 @@
 ---
-title: 疑问驱动AI辅助八字探索流
 description: 使用 Gemini 辅助整理和推进八字分析流程的记录。
 date: 2026-06-13
 tags:

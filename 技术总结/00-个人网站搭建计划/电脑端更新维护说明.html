@@ -47,15 +47,17 @@
 <p>收集要用的图片（截图、PPT 导出的图、易学截图等）。</p>
 </li>
 <li>
-<p>上传到 R2 的 <code>img.longbatian.site</code>（两种方式）：</p>
-<ul>
-<li><strong>跑脚本</strong>：本地已有的上传脚本，一条命令传完一个目录；</li>
-<li><strong>让 AI 传</strong>：把图片和说明丢给电脑端的 AI（插件 ChatBox / Claude 等），让它调用上传脚本或工具传上去，并回给你直链。</li>
-</ul>
+<p>一条命令传完（会先压缩：长边 1600、转 webp，再按 <code>前缀/tag-sha1</code> 命名）：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="powershell" data-theme="github-light github-dark"><code data-language="powershell" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">python E:\xiangmu\.picgo</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">tmp\r2_batch.py btwy </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">tag cztan E:\temp\figs</span></span></code></pre></figure>
+<p>也可以<strong>让电脑端 AI 传</strong>：给它「目录 + 前缀 + tag」三样，它传完回你直链表。</p>
 </li>
 <li>
 <p>拿到直链，形如：</p>
-<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="markdown" data-theme="github-light github-dark"><code data-language="markdown" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">![](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline;" data-token-type="normal">https://img.longbatian.site/btwy/07-地支藏干-01.png</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">)</span></span></code></pre></figure>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="markdown" data-theme="github-light github-dark"><code data-language="markdown" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">![](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline;" data-token-type="normal">https://img.longbatian.site/btwy/cztan-97144709e8.png</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;" data-token-type="punctuation">)</span></span></code></pre></figure>
+</li>
+<li>
+<p>上传后跑一次体检（应为 200、本地图 0 处）：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="powershell" data-theme="github-light github-dark"><code data-language="powershell" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">python E:\xiangmu\.picgo</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">tmp\r2_check.py </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;" data-token-type="string">&quot;02-霸天玩易\八字系统&quot;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;" data-token-type="operator"> --</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">links</span></span></code></pre></figure>
 </li>
 <li>
 <p><strong>删除本地原图</strong>（除非还要再编辑），保持库和仓库轻量。</p>

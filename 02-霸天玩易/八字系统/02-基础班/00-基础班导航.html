@@ -140,11 +140,12 @@
 <li><strong>纯文字页只转文字，不嵌图</strong>（类象页、喜忌页——它们的图只是配文照片，嵌进去等于把文字复制一遍）；</li>
 <li><strong>不做自动裁图</strong>：试过按区域裁右上角物象照片，结果文字会溢进图区（乙木页底部带出”受大哥爱护”），所以统一不裁，宁可整页。</li>
 </ul>
-<p>图片存放（2026-12-22 起改为图床）：</p>
+<p>图片存放（2026-12-22 起走 R2 图床，全库统一口径）：</p>
 <ul>
-<li>35 张图已整批上传到豆包 CDN（<code>https://aka.doubaocdn.com/s/…</code>，webp，实测 GET 200 可直出），笔记里全部用<strong>远程链接</strong>引用，共替换 35 处，残留本地路径 0 处；</li>
-<li>本地副本仍留在 <code>02-基础班/images/&lt;篇名>/</code>，只作备份与回溯，不再被正文引用；若图床链接失效，改回相对路径即可恢复；</li>
-<li>好处：网站构建与 GitHub 仓库不再携带图片二进制，坚果云同步体积也小；风险：链接为外部托管，长期依赖 CDN 存活。</li>
+<li>35 张图已上传 <strong>Cloudflare R2</strong>（<code>https://img.longbatian.site/btwy/bazi-&lt;哈希>.webp</code>，与库内既有 415 张图同一套前缀规则），<code>Content-Type: image/webp</code>、<code>Cache-Control: public, max-age=2592000</code>；</li>
+<li>笔记正文全部用 R2 绝对链接，共 35 处；实测 35/35 返回 200 且字节数与本地一致；</li>
+<li>上传/校验脚本：<code>E:\xiangmu\.picgo-tmp\r2_put.py</code>（通用）、本轮专用 <code>r2_bazi.py</code>、<code>r2_bazi_verify.py</code>；映射表 <code>E:\xiangmu\.picgo-tmp\r2_upload_bazi_20261222-191654.tsv</code>；</li>
+<li>本地图片按库内惯例从 <code>content</code> 移出（备份在 <code>E:\xiangmu\.image-backup-2026-11-22\八字系统-基础班\</code>），构建产物不再带图片二进制。</li>
 </ul>
 <h2 id="四原始产物在哪">四、原始产物在哪<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#四原始产物在哪" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <p>课件包与 OCR 文字留在工作目录，供回溯核对（不进知识库、不上网站）：</p>

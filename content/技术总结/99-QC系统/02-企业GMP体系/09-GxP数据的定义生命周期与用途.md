@@ -6,7 +6,7 @@ tags:
   - GMP
   - 数据完整性
   - ALCOA
-status: 已完成
+status: 草稿
 source: B站《21天QC训练营》第 09 集（BV1xh4y1M71c，21分29秒；该集在B站标题被误标为"持续稳定性"，实际内容为 GxP 数据基础）
 aliases:
   - GxP数据

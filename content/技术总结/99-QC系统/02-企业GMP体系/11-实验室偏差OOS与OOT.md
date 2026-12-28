@@ -7,7 +7,7 @@ tags:
   - OOS
   - OOT
   - 偏差
-status: 已完成
+status: 草稿
 source: B站《21天QC训练营》第 11 集 实验室偏差，OOS与OOT（BV1Ms4y1k7Ju，19分21秒）
 aliases:
   - OOS

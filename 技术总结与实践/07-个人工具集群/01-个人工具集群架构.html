@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>01-个人工具集群架构 | 佛法·感悟·技术·计划</title><meta charset="utf-8"/><link rel="preload" href="../../index-b584258e.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="龙霸天的数字迷宫"/><meta property="og:title" content="01-个人工具集群架构 | 佛法·感悟·技术·计划"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="01-个人工具集群架构 | 佛法·感悟·技术·计划"/><meta name="twitter:description" content="个人工具集群的系统架构：双平面共用资产库、运行六层、生产六环节、三份契约与写入权边界。"/><meta property="og:description" content="个人工具集群的系统架构：双平面共用资产库、运行六层、生产六环节、三份契约与写入权边界。"/><meta property="og:image:alt" content="个人工具集群的系统架构：双平面共用资产库、运行六层、生产六环节、三份契约与写入权边界。"/><meta property="og:image" content="https://longbatian.site/static/dragon-mark.png"/><meta property="og:image:url" content="https://longbatian.site/static/dragon-mark.png"/><meta name="twitter:image" content="https://longbatian.site/static/dragon-mark.png"/><meta property="og:image:type" content="image/png"/><meta property="twitter:domain" content="longbatian.site"/><meta property="og:url" content="https://longbatian.site/技术总结与实践/07-个人工具集群/01-个人工具集群架构"/><meta property="twitter:url" content="https://longbatian.site/技术总结与实践/07-个人工具集群/01-个人工具集群架构"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="个人工具集群的系统架构：双平面共用资产库、运行六层、生产六环节、三份契约与写入权边界。"/><meta name="generator" content="Quartz"/><link href="../../index-b584258e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-50333e1d.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-b43df3ac.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-9406c2cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-24ddf791.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-03d1d388.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-9f9b2774.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1c42656b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-12ad65a1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-cc3b757c.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-89d3cd78.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="/static/vendor/katex/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script></head><body data-slug="技术总结与实践/07-个人工具集群/01-个人工具集群架构" data-basepath><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:300px;height:300px;overflow:hidden;"><img src="https://longbatian.site/static/dragon-mark.png" width="300" height="300" alt/></div><div class="left sidebar" data-sidebar-mode="fit"><h2 class="page-title" data-quartz-plugin="page-title" data-quartz-component="PageTitle"><a href="../..">龙霸天的数字迷宫</a></h2><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式" data-quartz-plugin="reader-mode" data-quartz-component="ReaderMode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a, b) => {\n    if (!a.isFolder &amp;&amp; !b.isFolder || a.isFolder &amp;&amp; b.isFolder) {\n      return (a.displayName || \&quot;\&quot;).localeCompare(b.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a.isFolder &amp;&amp; b.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}" data-quartz-plugin="explorer" data-quartz-component="Explorer"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-255" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-255" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul nav-files-container overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li class="tree-item nav-file"><a href="#" class="nav-file-title tree-item-self"><span class="tree-item-inner nav-file-title-content"></span></a></li></template><template id="template-folder"><li class="tree-item nav-folder"><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title tree-item-inner nav-folder-title-content"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children nav-folder-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs" data-quartz-plugin="breadcrumbs" data-quartz-component="Breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../技术总结与实践/">技术总结与实践</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../技术总结与实践/07-个人工具集群/">07-个人工具集群</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>01-个人工具集群架构</a></div></nav><h1 class="article-title inline-title" data-quartz-plugin="article-title" data-quartz-component="ArticleTitle">01-个人工具集群架构</h1><details class="note-properties metadata-container" open data-collapsed="false" data-quartz-plugin="note-properties" data-quartz-component="NotePropertiesComponent"><summary class="note-properties-header"><span class="note-properties-title">Properties</span><span class="note-properties-count">3</span></summary><table class="note-properties-table"><tbody><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">description</td><td class="note-properties-value metadata-property-value"><span class="note-properties-text">个人工具集群的系统架构：双平面共用资产库、运行六层、生产六环节、三份契约与写入权边界。</span></td></tr><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">tags</td><td class="note-properties-value metadata-property-value"><span class="note-properties-tags"><a href="../../tags/架构" class="internal internal-link tag-link">架构</a><span class="note-properties-separator">, </span><a href="../../tags/工具集群" class="internal internal-link tag-link">工具集群</a><span class="note-properties-separator">, </span><a href="../../tags/flutter" class="internal internal-link tag-link">flutter</a><span class="note-properties-separator">, </span><a href="../../tags/数据链路" class="internal internal-link tag-link">数据链路</a><span class="note-properties-separator">, </span><a href="../../tags/ai" class="internal internal-link tag-link">ai</a></span></td></tr><tr class="note-properties-row metadata-property"><td class="note-properties-key metadata-property-key">aliases</td><td class="note-properties-value metadata-property-value"><span class="note-properties-list"><span class="note-properties-text">工具集群架构</span><span class="note-properties-separator">, </span><span class="note-properties-text">系统架构设计</span></span></td></tr></tbody></table></details><p show-comma="true" class="content-meta" data-quartz-plugin="content-meta" data-quartz-component="ContentMeta"><time datetime="2026-12-29T16:00:00.000Z">2026年12月30日</time><span>8分钟阅读</span></p></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><p>这是 <a href="../../技术总结与实践/07-个人工具集群/00-个人工具集群立项" class="internal internal-link" data-slug="技术总结与实践/07-个人工具集群/00-个人工具集群立项">00-个人工具集群立项</a> 的技术落地篇。全文只回答一个问题：这套东西怎么摆，才能既好用、又能一直长。</p>
+<h2 id="一总体结构与三条原则">一、总体结构与三条原则<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#一总体结构与三条原则" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>系统分两个面，共用一个资产库；两个面都不自成一体，接口全在资产库里。这套摆法不是新发明的，是 <a href="../../技术总结与实践/01-系统工程/系统架构的分析与设计/01-技术集成思路" class="internal internal-link" data-slug="技术总结与实践/01-系统工程/系统架构的分析与设计/01-技术集成思路">01-技术集成思路</a> 里”集成即接口稳定”的一次落地。</p>
+<pre><code>手机 App（采集事件）
+      │ 直连上传
+      ▼
+服务器（唯一真源·分析）
+      │ 只读接口 / 汇总 md
+      ▼
+电脑（Obsidian 写作·豆包查询）
+      │ 手写文章
+      ▼
+知识库（发布）
+</code></pre>
+<p>规则与配置由服务器反向下发到手机，改规则不必发新版。冲突时按三条原则判断：</p>
+<ul>
+<li><strong>真源只有一个</strong>：服务端是全集，端上只排队，不当真源。</li>
+<li><strong>契约先行</strong>：并行之前先冻结格式，否则集群产出全是废料。</li>
+<li><strong>写入权不重叠</strong>：谁写哪类文件先说清，否则互相覆盖。</li>
+</ul>
+<h2 id="二运行面六层">二、运行面：六层<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#二运行面六层" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>层</th><th>管什么</th><th>组成</th></tr></thead><tbody><tr><td>L1 场景</td><td>计划落点</td><td>工作·生活·修行</td></tr><tr><td>L2 工具</td><td>具体功能</td><td>计时·打卡·求职</td></tr><tr><td>L3 底座</td><td>通用能力</td><td>事件·队列·接口</td></tr><tr><td>L4 通道</td><td>把数据送到</td><td>直连·文件·排队</td></tr><tr><td>L5 服务端</td><td>唯一真源</td><td>接入·归一·分析</td></tr><tr><td>L6 输出</td><td>给人看</td><td>汇总·分享·md</td></tr></tbody></table></div>
+<p>分层铁律：<strong>L2 只依赖 L3，工具之间互不依赖。</strong> 工具下线不影响底座，底座升一次级全部受益。</p>
+<p>L2 的第一批只做三个专用工具——计时台账、练功打卡、求职跟踪，其余需求（城市、放生、风险、厨艺、形象）由一个通用记录模块接住，不单独开发。选择依据写在 <a href="../../2027年目标" class="internal internal-link" data-slug="2027年目标">2027年目标</a> 的逐条对照里。</p>
+<h2 id="三生产面六环节">三、生产面：六环节<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#三生产面六环节" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>环节</th><th>产出</th><th>闸门</th></tr></thead><tbody><tr><td>需求转配置</td><td>一份配置</td><td>现有能力够不够</td></tr><tr><td>契约冻结</td><td>字段与接口</td><td>定版后不随手改</td></tr><tr><td>角色分派</td><td>任务包</td><td>互不重叠</td></tr><tr><td>并行生产</td><td>代码·用例</td><td>每包可独立跑</td></tr><tr><td>验收</td><td>通过或退回</td><td>能装·能用·对得上</td></tr><tr><td>入库</td><td>模板与案例</td><td>两次法则</td></tr></tbody></table></div>
+<p>两个最容易翻车的地方：<strong>切不干净就并行</strong>，合并比自己做还慢；<strong>验收没有自动闸门</strong>，人会变成人肉验收机。集群的瓶颈从来不是生成速度，是验收速度。</p>
+<h2 id="四三份契约">四、三份契约<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#四三份契约" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>三份契约是所有复用的地基，改一处，两边都得跟着改。</p>
+<h3 id="事件唯一的数据形态">事件：唯一的数据形态<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#事件唯一的数据形态" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>所有工具产出的都是事件，只追加、不改不删，错了一条另起一条纠正。</p>
+<ul>
+<li><strong>event_id</strong>：唯一编号，回查用。</li>
+<li><strong>tenant_id / user_id</strong>：归属，多租户的地基，首日就要有。</li>
+<li><strong>device_id / seq</strong>：设备加序号，判重靠它。</li>
+<li><strong>ts_client / ts_server</strong>：两端时间，手机时间可能不准，靠双时间戳对账。</li>
+<li><strong>type / tags</strong>：类型与标签。<strong>服务端不认识的 type 也原样存</strong>，新工具才不会被堵。</li>
+<li><strong>payload</strong>：具体内容，各工具自定义。</li>
+<li><strong>visibility</strong>：私密、组内、公开，一个开关管住导出与分享。</li>
+</ul>
+<h3 id="能力接口">能力接口<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#能力接口" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>计时、精确提醒、相机、通知、文件、定位统一签名，各平台各自实现。作用是换平台时只换实现，不改工具。</p>
+<h3 id="配置格式">配置格式<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#配置格式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>一个工具长什么样——有哪些字段、哪些入口、什么时候提醒、展示成卡片还是列表——全部由配置描述。目标是新工具优先”写配置”，而不是”写代码”。</p>
+<h2 id="五链路部署与写入权">五、链路、部署与写入权<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#五链路部署与写入权" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>五条链路，按顺序跑通即可：</p>
+<ol>
+<li><strong>上报</strong>：工具产生事件 → 本地排队 → 攒批直连上传 → 服务端去重入库；断网走备选文件通道，恢复后补传。</li>
+<li><strong>下发</strong>：服务端生成规则与配置 → 端拉取 → 设精确闹钟、渲染界面。</li>
+<li><strong>汇总</strong>：真源库 → 日、周、月聚合 → 写只读 md 或生成只读分享页。</li>
+<li><strong>直采</strong>：拍照或语音先进队列，后台再传；照片本体走对象存储，库里只留链接。</li>
+<li><strong>回流</strong>：导出给公共协作工具 → 别人补充 → 定时拉回 → 变成新事件入库。</li>
+</ol>
+<p>三端各写各的，方向不许重叠：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>端</th><th>写什么</th><th>读什么</th></tr></thead><tbody><tr><td>手机</td><td>事件</td><td>配置·当日视图</td></tr><tr><td>服务器</td><td>归一结果·md</td><td>事件</td></tr><tr><td>电脑</td><td>手写 md</td><td>镜像·只读查询</td></tr></tbody></table></div>
+<p>这里有一条必须守死的边界：<strong>手写文件的写入权只在电脑侧的 Obsidian。</strong> 服务器生成的 md 只能落”自动生成区”并标注勿手改，否则两边同步一快，手写内容会被瞬间覆盖。</p>
+<h2 id="六约束风险与验收">六、约束、风险与验收<a role="anchor" aria-hidden tabindex="-1" data-no-popover href="#六约束风险与验收" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>六条硬约束，缺一条都会让系统”看起来能用、实际上不敢用”。</p>
+<ul>
+<li><strong>精确提醒</strong>：精确闹钟＋休眠也响，配前台服务保活与电池白名单，三样缺一样到点就是不响。</li>
+<li><strong>离线可用</strong>：任何模式断网都先本地排队，恢复补传。</li>
+<li><strong>幂等</strong>：设备号加序号判重，网络重试不会变成两条。</li>
+<li><strong>多租户</strong>：归属字段首日入库；事后补要迁全部历史。</li>
+<li><strong>安全</strong>：全程加密传输，令牌分权限，自己的可读写，给别人的限租户只读。</li>
+<li><strong>备份</strong>：服务器已是唯一真源，每日备份到本地与对象存储各一份。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>风险</th><th>对策</th></tr></thead><tbody><tr><td>后台被杀</td><td>前台服务＋白名单</td></tr><tr><td>契约漂移</td><td>版本号＋可空字段</td></tr><tr><td>并行合并乱</td><td>先冻结再切文件</td></tr><tr><td>多租户后补</td><td>字段首日落库</td></tr><tr><td>一人维护过载</td><td>工具可退役</td></tr></tbody></table></div>
+<p>两套指标，半年看一次即可：</p>
+<ul>
+<li><strong>运行面</strong>：那 15 条里有几条留下连续数据，年报框架能自动生成多少。</li>
+<li><strong>生产面</strong>：第 N 个工具的耗时、复用率、退回率。退回率高说明契约不稳，不是集群不好用。</li>
+</ul></div></article><hr/><div class="page-footer"><div id="stacked-pages-container" data-max-tabs="8" data-mobile-breakpoint="800" data-show-spines="true" data-animate="true" data-quartz-plugin="stacked-pages" data-quartz-component="StackedPages"></div></div></div><div class="right sidebar" data-sidebar-mode="fit"><div class="graph" data-quartz-plugin="graph" data-quartz-component="Graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc" data-quartz-plugin="table-of-contents" data-quartz-component="TableOfContents"><button type="button" class="toc-header" aria-controls="toc-193" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#一总体结构与三条原则" data-for="一总体结构与三条原则">一、总体结构与三条原则</a></li><li class="depth-0"><a href="#二运行面六层" data-for="二运行面六层">二、运行面：六层</a></li><li class="depth-0"><a href="#三生产面六环节" data-for="三生产面六环节">三、生产面：六环节</a></li><li class="depth-0"><a href="#四三份契约" data-for="四三份契约">四、三份契约</a></li><li class="depth-1"><a href="#事件唯一的数据形态" data-for="事件唯一的数据形态">事件：唯一的数据形态</a></li><li class="depth-1"><a href="#能力接口" data-for="能力接口">能力接口</a></li><li class="depth-1"><a href="#配置格式" data-for="配置格式">配置格式</a></li><li class="depth-0"><a href="#五链路部署与写入权" data-for="五链路部署与写入权">五、链路、部署与写入权</a></li><li class="depth-0"><a href="#六约束风险与验收" data-for="六约束风险与验收">六、约束、风险与验收</a></li><li class="overflow-end"></li></ul></div><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>反向链接</h3><ul id="list-0" class="overflow"><li><a href="../../d-日常项目跟踪总结/t个人工具集群进展" class="internal">T个人工具集群进展</a></li><li><a href="../../技术总结与实践/07-个人工具集群/00-个人工具集群立项" class="internal">00-个人工具集群立项</a></li><li><a href="../../技术总结与实践/" class="internal">技术总结与实践</a></li><li class="overflow-end"></li></ul></div><div class="recent-notes" data-quartz-plugin="recent-notes" data-quartz-component="RecentNotes"><h3>最近的笔记</h3><ul class="recent-ul"><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../人生感悟/00-索引" class="internal">00-索引</a></h3></div><p class="meta"><time datetime="2026-12-30T03:09:01.000Z">2026年12月30日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../技术总结与实践/01-系统工程/系统工程的构建与推进/00-调查研究与成事方法" class="internal">00-调查研究与成事方法</a></h3></div><p class="meta"><time datetime="2026-12-30T03:09:01.000Z">2026年12月30日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../技术总结与实践/01-系统工程/系统架构的分析与设计/02-形式与功能" class="internal">02-形式与功能</a></h3></div><p class="meta"><time datetime="2026-12-30T03:09:01.000Z">2026年12月30日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../技术总结与实践/02-组织与权利/01-权力运作的显规则、惯例与机构生命周期" class="internal">01-权力运作的显规则、惯例与机构生命周期</a></h3></div><p class="meta"><time datetime="2026-12-30T03:09:01.000Z">2026年12月30日</time></p></div></li><li class="recent-li"><div class="section"><div class="desc"><h3><a href="../../技术总结与实践/02-组织与权利/02-简历法医鉴定与高层人事力学" class="internal">02-简历法医鉴定与高层人事力学</a></h3></div><p class="meta"><time datetime="2026-12-30T03:09:01.000Z">2026年12月30日</time></p></div></li></ul></div></div><footer class data-quartz-plugin="footer" data-quartz-component="Footer"><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.2.2</a> © 2026</p><ul><li><a href="/">首页</a></li><li><a href="/技术总结/个人网站搭建计划/Quartz网站优化路线图">路线图</a></li><li><a href="/技术总结/个人网站搭建计划/电脑端更新维护说明">维护说明</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-b151bd49.js" type="module" data-persist="true"></script><script src="/static/vendor/katex/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-6d5789fc.js" type="module" data-persist="true"></script></html>
